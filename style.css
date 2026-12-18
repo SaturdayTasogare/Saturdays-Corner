@@ -1,5 +1,8 @@
 :root {
   --base-background: #ffe6f4;
+  --base-pattern: url("images/bglight.png");
+  --base-border: #d63384;
+  --base-box: #ffe6f4;
   --base-body: #8b0041;
   --base-heading: #d63384;
   --base-text: #ff0066;
@@ -7,6 +10,9 @@
 
 .darkmode{
   --base-background: #17002f;
+  --base-pattern: url("images/bgdark.png");
+  --base-border: #612fd6;
+  --base-box: #17002f;
   --base-body: #5f5fff;
   --base-heading: #7f0fff;
   --base-text: #9f7fff;
@@ -16,20 +22,112 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: var(--base-background);
+  background-image: var(--base-pattern);
+  background-repeat: repeat;
   color: var(--base-body);
-  display: grid;
-  place-items: center;
   min-height: 100vh;
+}
+
+main {
   text-align: center;
+  width: 60%;
+  max-width: 1200px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 8vh 2rem 2rem;
+  box-sizing: border-box;
+  border-left: 2px solid var(--base-border);
+  border-right: 2px solid var(--base-border);
+  background: var(--base-box);
+
 }
 
 h1 {
   color: var(--base-heading);
   font-size: 3rem;
+  text-align: center;
+}
+
+h2 {
+  color: var(--base-heading);
+  font-size: 2rem;
+  text-align: center;
 }
 
 p {
   color: var(--base-text);
+  text-align: left;
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+
+.logs {
+  display: inline-block;
+  text-decoration: none;
+  max-width: 300px;
+  color: var(--base-body);
+  text-align: center;
+}
+
+.log-thumbnail {
+  border-radius: 16px;
+  display: block;
+}
+
+.log-title {
+  margin-top: 0.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.logs:hover .log-thumbnail {
+  opacity: 0.85;
+}
+
+.logs:hover .log-title {
+  color: var(--base-heading);
+}
+
+.log-figure {
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.log-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  width: 200px;
+  height: 200px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--base-heading);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.log-date {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
+
+.log-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+  border-radius: 12px;
 }
 
 #theme-toggle {
@@ -59,4 +157,11 @@ p {
 }
 .darkmode #sun-icon {
   display: block;
+}
+
+figcaption {
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 0.5rem;
 }

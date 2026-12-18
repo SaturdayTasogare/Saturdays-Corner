@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log X: TITLE HERE</title>
+
+    <script>
+    (() => {
+        const saved = localStorage.getItem('darkmode');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved === 'active' || (!saved && prefersDark);
+        document.documentElement.classList.toggle('darkmode', isDark);
+    })();
+    </script>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link rel="icon" type="image/png" href="../icons/favicon-96x96.png" sizes="96x96"/>
+    <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg"/>
+    <link rel="shortcut icon" href="../icons/favicon.ico"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+    <meta name="apple-mobile-web-app-title" content="Saturday"/>
+    <link rel="manifest" href="../icons/site.webmanifest"/>
+    <script type="text/javascript" src="../theme.js" defer></script>
+</head>
+<body>
+    <main>
+        <a href="../index.html" class="back-link">&larr; Back to the Corner</a>
+
+        <h1>Log X: TITLE HERE</h1>
+        <p class="log-date">Month DD, YYYY</p>
+
+        <p>First paragraph goes here</p>
+
+        <h2>Section heading</h2>
+        <p>More text here</p>
+
+        <img src="../thumbnails/example.png" alt="Describe the image" class="log-image">
+
+        <p></p>
+    </main>
+
+    <button id="theme-toggle">
+        <img class="theme-icon" id="moon-icon" src="../icons/moon-orbit.svg" alt="dark toggle" width="75" height="75">
+        <img class="theme-icon" id="sun-icon" src="../icons/striped-sun.svg" alt="light toggle" width="75" height="75">
+    </button>
+</body>
+</html>
